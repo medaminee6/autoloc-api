@@ -34,7 +34,7 @@ public class Contrat {
     private boolean valide;
 
     @OneToOne
-    @JoinColumn(name = "reservation_id", nullable = false, unique = true)
+    @JoinColumn(name = "reservation_id", unique = true)
     private Reservation reservation;
 
     @OneToMany(mappedBy = "contrat", cascade = CascadeType.ALL, orphanRemoval = true)

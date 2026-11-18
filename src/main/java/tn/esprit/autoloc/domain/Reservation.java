@@ -38,7 +38,7 @@ public class Reservation {
     private Vehicule vehicule;
 
     @ManyToOne
-    @JoinColumn(name = "client_id", nullable = false)
+    @JoinColumn(name = "client_id")
     private Client client;
 
     @OneToOne(mappedBy = "reservation")
