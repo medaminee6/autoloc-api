@@ -1,0 +1,286 @@
+{
+  "info": {
+    "name": "AutoLoc - Atelier 9 Keyword et JPQL",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "7 recherches GET. Donnees demo du 11/12/2026. Adapter dates et identifiants si necessaire."
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8082/api",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "K1 - Contrats du client",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/keyword/contrats-client?nom=med&prenom=med",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "keyword",
+            "contrats-client"
+          ],
+          "query": [
+            {
+              "key": "nom",
+              "value": "med"
+            },
+            {
+              "key": "prenom",
+              "value": "med"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "K2 - Reservations triees",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/keyword/reservations-client-vehicule?idClient=1&idVehicule=1&dateDebut=2026-12-11&dateFin=2026-12-23",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "keyword",
+            "reservations-client-vehicule"
+          ],
+          "query": [
+            {
+              "key": "idClient",
+              "value": "1"
+            },
+            {
+              "key": "idVehicule",
+              "value": "1"
+            },
+            {
+              "key": "dateDebut",
+              "value": "2026-12-11"
+            },
+            {
+              "key": "dateFin",
+              "value": "2026-12-23"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "K3 - Agences montant",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/keyword/agences-montant?montant=300",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "keyword",
+            "agences-montant"
+          ],
+          "query": [
+            {
+              "key": "montant",
+              "value": "300"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "J1 - Vehicules disponibles",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/jpql/vehicules-disponibles?ville=Tunis&categorie=CITADINE&dateDebut=2026-12-21&dateFin=2026-12-23",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "jpql",
+            "vehicules-disponibles"
+          ],
+          "query": [
+            {
+              "key": "ville",
+              "value": "Tunis"
+            },
+            {
+              "key": "categorie",
+              "value": "CITADINE"
+            },
+            {
+              "key": "dateDebut",
+              "value": "2026-12-21"
+            },
+            {
+              "key": "dateFin",
+              "value": "2026-12-23"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "J2 - Chiffre affaires",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/jpql/chiffre-affaires-agences",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "jpql",
+            "chiffre-affaires-agences"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "J3 - Contrats echeance",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/jpql/contrats-echeance?heures=48",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "jpql",
+            "contrats-echeance"
+          ],
+          "query": [
+            {
+              "key": "heures",
+              "value": "48"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "J4 - Top 5 clients",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/recherches/jpql/top-clients",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "recherches",
+            "jpql",
+            "top-clients"
+          ],
+          "query": []
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HTTP 200\", function () { pm.response.to.have.status(200); });",
+              "pm.test(\"Reponse liste DTO\", function () { pm.expect(pm.response.json()).to.be.an(\"array\"); });"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
